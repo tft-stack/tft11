@@ -104,7 +104,7 @@
     .fab-menu:active { transform: scale(0.95); }
     #dashboard-section { display: none; }
     
-    .chart-wrapper { position: relative; min-height: 450px; height: 60vh; width: 100%; margin-top: 10px; }
+    .chart-wrapper { position: relative; min-height: 450px; height: 60vh; width: 100%; margin-top: 10px; overflow: hidden; }
 
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px; box-sizing: border-box; }
     .modal-container { width: 100%; max-width: 400px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2); border-radius: 16px; }
@@ -317,8 +317,7 @@
         <span id="dashMonthTotal" style="font-size: 13px; font-weight: 700; color: var(--primary-blue); display: none;"></span>
       </div>
       <div class="chart-wrapper">
-        <canvas id="monthlyChart"></canvas>
-        <canvas id="vendorMonthlyChart" style="display: none;"></canvas>
+        <canvas id="dashboardChart"></canvas>
       </div>
     </div>
 
@@ -939,6 +938,7 @@
       if (dashboardOpen) {
         dashboardOpen = false;
         document.getElementById('dashboard-section').style.display = 'none';
+        if (activeChart) { activeChart.destroy(); activeChart = null; }
       }
 
       document.getElementById('sale-section').style.display = tab === 'sale' ? 'block' : 'none';
@@ -961,8 +961,6 @@
         if (currentTab === 'sale') {
           document.getElementById('dashTitle').innerText = 'Monthly Overview';
           document.getElementById('dashMonthTotal').innerText = 'This Month: ₹' + formatINR(mtdTotal);
-          document.getElementById('monthlyChart').style.display = 'block';
-          document.getElementById('vendorMonthlyChart').style.display = 'none';
         } else {
           document.getElementById('dashTitle').innerText = 'Vendor Payments Overview';
           let vendorMonthTotalAmt = 0;
@@ -972,17 +970,16 @@
             vendorMonthTotalAmt = appData.vendorChartData[currMYStr].total;
           }
           document.getElementById('dashMonthTotal').innerText = 'This Month: ₹' + formatINR(vendorMonthTotalAmt);
-          document.getElementById('monthlyChart').style.display = 'none';
-          document.getElementById('vendorMonthlyChart').style.display = 'block';
         }
 
         try {
           await ensureChartJs();
-          if (dashboardOpen) setTimeout(() => renderChart(), 30);
+          if (dashboardOpen) requestAnimationFrame(() => renderChart());
         } catch (e) {
           showAlert("Chart Offline", "Chart library is not cached yet. Open the dashboard once while online to cache it for offline use.");
         }
       } else {
+        if (activeChart) { activeChart.destroy(); activeChart = null; }
         document.getElementById('dashboard-section').style.display = 'none';
         switchTab(currentTab);
       }
@@ -2417,20 +2414,42 @@
     /* ========================================================
        CHARTS (LAZY-LOADED & CACHED BY SERVICE WORKER)
        ======================================================== */
-    let myChart = null;
-    let vChart = null;
+    let activeChart = null;
     const vendorColors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4', '#ec4899', '#f97316', '#14b8a6', '#f43f5e', '#6366f1', '#84cc16'];
 
     function renderChart() {
       if (!window.Chart) return;
+      const canvas = document.getElementById('dashboardChart');
+      if (!canvas) return;
       const textColor = document.documentElement.getAttribute('data-theme') === 'dark' ? '#f8fafc' : '#1e293b';
 
+      if (activeChart) {
+        activeChart.destroy();
+        activeChart = null;
+      }
+
+      const sharedTooltip = {
+        callbacks: {
+          label: function(context) {
+            let label = context.dataset.label || '';
+            let value = context.raw || 0;
+            let total = 0;
+            context.chart.data.datasets.forEach(dataset => { total += dataset.data[context.dataIndex] || 0; });
+            let percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+            return `${label}: ₹${formatINR(value)} (${percentage}%)`;
+          },
+          footer: function(tooltipItems) {
+            let total = 0;
+            tooltipItems[0].chart.data.datasets.forEach(dataset => { total += dataset.data[tooltipItems[0].dataIndex] || 0; });
+            return 'Total: ₹' + formatINR(total);
+          }
+        }
+      };
+
+      const ctx = canvas.getContext('2d');
       if (currentTab === 'sale') {
-        if (vChart) { vChart.destroy(); vChart = null; }
-        const ctx = document.getElementById('monthlyChart').getContext('2d');
         const labels = Object.keys(chartData).sort((a, b) => chartData[a].timestamp - chartData[b].timestamp);
-        if (myChart) myChart.destroy();
-        myChart = new Chart(ctx, {
+        activeChart = new Chart(ctx, {
           type: 'bar',
           data: {
             labels: labels,
@@ -2447,23 +2466,7 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { labels: { color: textColor } },
-              tooltip: {
-                callbacks: {
-                  label: function(context) {
-                    let label = context.dataset.label || '';
-                    let value = context.raw || 0;
-                    let total = 0;
-                    context.chart.data.datasets.forEach(dataset => { total += dataset.data[context.dataIndex] || 0; });
-                    let percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
-                    return `${label}: ₹${formatINR(value)} (${percentage}%)`;
-                  },
-                  footer: function(tooltipItems) {
-                    let total = 0;
-                    tooltipItems[0].chart.data.datasets.forEach(dataset => { total += dataset.data[tooltipItems[0].dataIndex] || 0; });
-                    return 'Total: ₹' + formatINR(total);
-                  }
-                }
-              }
+              tooltip: sharedTooltip
             },
             scales: {
               x: { stacked: true, ticks: { color: textColor } },
@@ -2472,10 +2475,7 @@
           }
         });
       } else {
-        if (myChart) { myChart.destroy(); myChart = null; }
-        const vCtx = document.getElementById('vendorMonthlyChart').getContext('2d');
         const vLabels = Object.keys(appData.vendorChartData || {}).sort((a, b) => appData.vendorChartData[a].timestamp - appData.vendorChartData[b].timestamp);
-
         const allVendorsInChart = new Set();
         vLabels.forEach(l => {
           Object.keys((appData.vendorChartData[l] && appData.vendorChartData[l].vendors) || {}).forEach(v => allVendorsInChart.add(v));
@@ -2488,32 +2488,17 @@
           backgroundColor: vendorColors[index % vendorColors.length]
         }));
 
-        if (vChart) vChart.destroy();
-        vChart = new Chart(vCtx, {
+        activeChart = new Chart(ctx, {
           type: 'bar',
           data: { labels: vLabels, datasets: vDatasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: { labels: { color: textColor } },
-              tooltip: {
-                callbacks: {
-                  label: function(context) {
-                    let label = context.dataset.label || '';
-                    let value = context.raw || 0;
-                    let total = 0;
-                    context.chart.data.datasets.forEach(dataset => { total += dataset.data[context.dataIndex] || 0; });
-                    let percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
-                    return `${label}: ₹${formatINR(value)} (${percentage}%)`;
-                  },
-                  footer: function(tooltipItems) {
-                    let total = 0;
-                    tooltipItems[0].chart.data.datasets.forEach(dataset => { total += dataset.data[tooltipItems[0].dataIndex] || 0; });
-                    return 'Total: ₹' + formatINR(total);
-                  }
-                }
-              }
+              legend: {
+                labels: { color: textColor, boxWidth: 12, padding: 8, font: { size: 11 } }
+              },
+              tooltip: sharedTooltip
             },
             scales: {
               x: { stacked: true, ticks: { color: textColor } },
