@@ -30,21 +30,40 @@
     .nav-item.active { color: var(--primary-blue); }
     .nav-item svg { margin-bottom: 4px; stroke: currentColor; }
 
-    .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+    .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color); }
     .user-info { display: flex; align-items: center; gap: 12px; }
     .avatar { width: 44px; height: 44px; background-color: var(--primary-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; overflow: hidden; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .greeting { font-size: 13px; color: var(--text-muted); margin: 0; }
     .user-name { font-size: 18px; font-weight: 700; margin: 0; }
-    .header-actions { display: flex; gap: 12px; align-items: center; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
     .icon-btn { background: none; border: none; cursor: pointer; font-size: 22px; color: var(--text-main); padding: 0; }
     h3 { margin-top: 0; font-size: 18px; margin-bottom: 16px; }
 
-    /* Non-blocking Sync Pill */
-    .sync-pill { display: none; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--primary-blue); background: rgba(37, 99, 235, 0.1); padding: 4px 10px; border-radius: 999px; }
+    /* Interactive Sync / Offline Pill */
+    .sync-pill { display: none; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--primary-blue); background: rgba(37, 99, 235, 0.12); padding: 5px 10px; border-radius: 999px; border: none; cursor: pointer; white-space: nowrap; }
     .sync-pill.visible { display: inline-flex; }
-    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary-blue); animation: syncPulse 1s ease-in-out infinite; }
+    .sync-pill.offline { color: #b45309; background: #fef3c7; }
+    [data-theme="dark"] .sync-pill.offline { color: #fcd34d; background: #451a03; }
+    .sync-pill.pending { color: #1d4ed8; background: #dbeafe; }
+    [data-theme="dark"] .sync-pill.pending { color: #93c5fd; background: #1e3a8a; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .sync-pill.pulsing .sync-dot { animation: syncPulse 1s ease-in-out infinite; }
     @keyframes syncPulse { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+
+    /* Pending Badge on Locally Queued Cards */
+    .pending-tag { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: #b45309; background: #fef3c7; padding: 1px 6px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    [data-theme="dark"] .pending-tag { color: #fcd34d; background: #451a03; }
+
+    /* Sync Conflicts Banner */
+    #conflictBanner { display: none; border: 1px solid #fca5a5; background: #fef2f2; }
+    [data-theme="dark"] #conflictBanner { border-color: #7f1d1d; background: #450a0a; }
+    .conflict-item { border-top: 1px solid rgba(239, 68, 68, 0.25); padding-top: 10px; margin-top: 10px; font-size: 12px; }
+    .conflict-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+    .conflict-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .conflict-btn { border: none; border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .conflict-btn.keep { background: var(--border-color); color: var(--text-main); }
+    .conflict-btn.overwrite { background: var(--danger-red); color: #ffffff; }
     
     .log-layout { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
     .amounts-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; }
@@ -94,11 +113,9 @@
     .cancel-btn { background: var(--border-color); color: var(--text-main); border: none; border-radius: 8px; padding: 10px; font-weight: 600; cursor: pointer; text-align: center; }
     .save-btn { background: var(--primary-blue); color: white; border: none; border-radius: 8px; padding: 10px; font-weight: 600; cursor: pointer; text-align: center; }
 
-    /* Receipt Build UI */
     .receipt-vendor-block { border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; margin-bottom: 10px; background: var(--card-bg); }
     .receipt-fruit-row { display: grid; grid-template-columns: 1fr 2fr 38px 38px; gap: 6px; align-items: end; margin-top: 6px; }
 
-    /* Compact Table Styles */
     .table-wrapper { overflow-x: auto; width: 100%; margin-bottom: 8px; border-radius: 8px; border: 1px solid var(--border-color); }
     .compact-table { width: 100%; border-collapse: collapse; font-size: 11px; }
     .compact-table th { background: #f8fafc; color: var(--text-muted); font-weight: 600; text-align: right; padding: 8px 6px; border-bottom: 2px solid var(--border-color); white-space: nowrap; }
@@ -108,14 +125,12 @@
     .compact-table tr:last-child td { border-bottom: none; }
     [data-theme="dark"] .compact-table th { background: #0f172a; }
 
-    /* Compact Fruit Summary Table */
     .compact-summary-table { border-collapse: collapse; font-size: 10px; text-align: center; margin-bottom: 10px; white-space: nowrap; }
     .compact-summary-table th, .compact-summary-table td { padding: 3px 6px; border: 1px solid var(--border-color); }
     .compact-summary-table th { background: #f8fafc; color: var(--text-main); font-weight: 700; }
     .compact-summary-table td { font-weight: 600; color: var(--primary-blue); }
     [data-theme="dark"] .compact-summary-table th { background: #0f172a; }
 
-    /* Search As You Type Pill Recommendations */
     .recs-container { border-radius: 8px; padding: 8px 10px 2px 10px; margin-top: 4px; grid-column: 1 / -1; }
     .recs-container.warning { background-color: #fee2e2; }
     .recs-container.info { background-color: #d1fae5; }
@@ -129,7 +144,6 @@
     .rec-pill:active { background-color: #f87171; }
     [data-theme="dark"] .rec-pill { background-color: #7f1d1d; color: #fca5a5; }
 
-    /* Daily Labor Display Bar */
     .labor-bar { background: #f8fafc; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     [data-theme="dark"] .labor-bar { background: #0f172a; }
 
@@ -163,13 +177,22 @@
         </div>
       </div>
       <div class="header-actions">
-        <span class="sync-pill" id="syncPill"><span class="sync-dot"></span><span id="syncPillText">Syncing</span></span>
+        <button class="sync-pill" id="syncPill" onclick="onSyncPillClick()"><span class="sync-dot"></span><span id="syncPillText">Syncing</span></button>
         <button class="icon-btn" onclick="toggleTheme()" id="themeIcon">🌙</button>
-        <button class="icon-btn" style="color: var(--danger-red);" onclick="logout()">
+        <button class="icon-btn" style="color: var(--danger-red);" onclick="confirmLogout()">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
         </button>
       </div>
     </header>
+
+    <!-- SYNC CONFLICTS BANNER (Same-Date Duplicate Sales & Offline Permission Changes) -->
+    <div id="conflictBanner" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="color: var(--danger-red); font-size: 14px;">Sync Attention Required</strong>
+        <span id="conflictCountBadge" style="font-size: 11px; font-weight: 700; color: var(--danger-red);"></span>
+      </div>
+      <div id="conflictList"></div>
+    </div>
 
     <!-- TAB 1: SALE -->
     <div id="sale-section">
@@ -265,11 +288,8 @@
           <input type="date" id="receiptDate" required>
         </div>
 
-        <div id="receiptVendorsContainer">
-          <!-- Dynamic Vendor Blocks injected here -->
-        </div>
+        <div id="receiptVendorsContainer"></div>
 
-        <!-- Compact Side-by-Side Action Buttons -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
           <button class="load-more-btn" style="margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="addReceiptVendorBlockAndFocus()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg> Vendor
@@ -429,8 +449,20 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzNf85wbWkWuVs9FvAZmeCis9Yp94Qcp6SLSjxk1xvKqQp3yPEIj0TNkJ-bgBf-kDF9/exec"; 
     const CHART_JS_URL = "https://cdn.jsdelivr.net/npm/chart.js";
+    const IDB_NAME = "TFT11_OfflineDB";
+    const IDB_VERSION = 1;
 
     // --- Utilities ---
+    function generateUUID() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+
     function escHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -455,18 +487,150 @@
 
     function formatINR(amt) { return Number(amt || 0).toLocaleString('en-IN'); }
 
-    // --- Sync Pill Indicator ---
+    // --- NATIVE INDEXEDDB WRAPPER (100% Free, 50MB+ Local Storage) ---
+    let _idbPromise = null;
+    function getDB() {
+      if (_idbPromise) return _idbPromise;
+      _idbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'key' });
+          if (!db.objectStoreNames.contains('outbox')) db.createObjectStore('outbox', { keyPath: 'opId' });
+          if (!db.objectStoreNames.contains('conflicts')) db.createObjectStore('conflicts', { keyPath: 'opId' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return _idbPromise;
+    }
+
+    async function idbGet(store, key) {
+      try {
+        const db = await getDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(store, 'readonly');
+          const req = tx.objectStore(store).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function idbGetAll(store) {
+      try {
+        const db = await getDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(store, 'readonly');
+          const req = tx.objectStore(store).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) { return []; }
+    }
+
+    async function idbPut(store, val) {
+      try {
+        const db = await getDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).put(val);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function idbDelete(store, key) {
+      try {
+        const db = await getDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function idbClearAll() {
+      try {
+        const db = await getDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(['kv', 'outbox', 'conflicts'], 'readwrite');
+          tx.objectStore('kv').clear();
+          tx.objectStore('outbox').clear();
+          tx.objectStore('conflicts').clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    // --- SERVICE WORKER & ANDROID BACKGROUND SYNC REGISTRATION ---
+    let swReg = null;
+    async function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      try {
+        swReg = await navigator.serviceWorker.register('./sw.js');
+        navigator.serviceWorker.addEventListener('message', event => {
+          if (event.data && event.data.type === 'TRIGGER_SYNC') {
+            flushOutbox();
+          }
+        });
+      } catch (e) {}
+    }
+
+    async function requestBackgroundSync() {
+      try {
+        const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.ready);
+        if (reg && 'sync' in reg) {
+          await reg.sync.register('tft-outbox-sync');
+        }
+      } catch (e) {}
+    }
+
+    // --- STATUS & SYNC PILL INDICATOR ---
     let activeRequests = 0;
+    let outboxCount = 0;
+    let isFlushingOutbox = false;
+    let currentConflicts = [];
+
+    function updateSyncPillUI(activeLabel) {
+      const pill = document.getElementById('syncPill');
+      const txt = document.getElementById('syncPillText');
+      if (!pill || !txt) return;
+
+      pill.classList.remove('visible', 'offline', 'pending', 'pulsing');
+
+      if (activeRequests > 0) {
+        txt.innerText = activeLabel || (isFlushingOutbox ? 'Syncing queue...' : 'Syncing');
+        pill.classList.add('visible', 'pulsing');
+      } else if (!navigator.onLine) {
+        txt.innerText = outboxCount > 0 ? `Offline · ${outboxCount} pending` : 'Offline';
+        pill.classList.add('visible', 'offline');
+      } else if (outboxCount > 0) {
+        txt.innerText = `Sync (${outboxCount})`;
+        pill.classList.add('visible', 'pending');
+      }
+    }
+
     function setSyncing(delta, label) {
       activeRequests = Math.max(0, activeRequests + delta);
-      const pill = document.getElementById('syncPill');
-      if (!pill) return;
-      if (activeRequests > 0) {
-        if (label) document.getElementById('syncPillText').innerText = label;
-        pill.classList.add('visible');
+      updateSyncPillUI(label);
+    }
+
+    function onSyncPillClick() {
+      if (!navigator.onLine) {
+        showAlert("Offline Mode", outboxCount > 0
+          ? `You are offline. ${outboxCount} change(s) are saved safely on this phone and will sync automatically as soon as internet returns.`
+          : "You are offline. You can browse cached records and add/edit entries — they will sync automatically when you reconnect.");
+        return;
+      }
+      if (outboxCount > 0) {
+        flushOutbox();
       } else {
-        pill.classList.remove('visible');
-        document.getElementById('syncPillText').innerText = 'Syncing';
+        apiCall('get');
       }
     }
 
@@ -495,27 +659,17 @@
       document.getElementById('customAlertMessage').innerText = message;
       document.getElementById('customAlertOverlay').style.display = 'flex';
     }
+    function closeCustomAlert() { document.getElementById('customAlertOverlay').style.display = 'none'; }
 
-    function closeCustomAlert() {
-      document.getElementById('customAlertOverlay').style.display = 'none';
-    }
-
-    function showConfirm(title, message, actionCallback) {
+    function showConfirm(title, message, actionCallback, btnText) {
       document.getElementById('customConfirmTitle').innerText = title;
       document.getElementById('customConfirmMessage').innerText = message;
+      document.getElementById('customConfirmBtn').innerText = btnText || 'Delete';
       confirmAction = actionCallback;
       document.getElementById('customConfirmOverlay').style.display = 'flex';
     }
-
-    function closeCustomConfirm() {
-      document.getElementById('customConfirmOverlay').style.display = 'none';
-      confirmAction = null;
-    }
-
-    function executeConfirm() {
-      if (confirmAction) confirmAction();
-      closeCustomConfirm();
-    }
+    function closeCustomConfirm() { document.getElementById('customConfirmOverlay').style.display = 'none'; confirmAction = null; }
+    function executeConfirm() { if (confirmAction) confirmAction(); closeCustomConfirm(); }
 
     // --- App State ---
     let appData = { sale: [], payment: [], receipt: [], uniqueVendors: [], uniqueFruits: [], vendorChartData: {} };
@@ -527,9 +681,8 @@
     let activeReceiptEdit = null;
     let dirtyTabs = { sale: true, vendor: true, receipt: true };
 
-    // Fast O(1) lookup caches for vendor/fruit autocomplete matching
-    let vendorLookupMap = new Map(); // lower -> canonical name
-    let fruitLookupMap = new Map();  // lower -> canonical name
+    let vendorLookupMap = new Map();
+    let fruitLookupMap = new Map();
     let lastVendorListSig = '';
     let lastFruitListSig = '';
 
@@ -540,39 +693,14 @@
       (appData.uniqueFruits || []).forEach(f => fruitLookupMap.set(f.toLowerCase(), f));
     }
 
-    // Matrix initialized Role object
     let userPerms = { roleName: 'None', sale: 'None', payment: 'None', receipt: 'None', dashboard: 'No' };
     try {
       const storedPerms = localStorage.getItem('tft_user_perms');
       if (storedPerms) userPerms = JSON.parse(storedPerms);
     } catch (e) {}
 
-    try {
-      const cData = localStorage.getItem('tft_cache_state');
-      if (cData && cData !== "undefined" && cData !== "null") {
-        const parsed = JSON.parse(cData);
-        if (parsed && typeof parsed === 'object') {
-          appData = {
-            sale: Array.isArray(parsed.sale) ? parsed.sale : [],
-            payment: Array.isArray(parsed.payment) ? parsed.payment : [],
-            receipt: Array.isArray(parsed.receipt) ? parsed.receipt : [],
-            uniqueVendors: Array.isArray(parsed.uniqueVendors) ? parsed.uniqueVendors : [],
-            uniqueFruits: Array.isArray(parsed.uniqueFruits) ? parsed.uniqueFruits : [],
-            vendorChartData: parsed.vendorChartData || {}
-          };
-          rebuildLookupMaps();
-        }
-      }
-      const cChart = localStorage.getItem('tft_cache_chart');
-      if (cChart && cChart !== "undefined" && cChart !== "null") chartData = JSON.parse(cChart);
-    } catch (e) {
-      localStorage.removeItem('tft_cache_state');
-      localStorage.removeItem('tft_cache_chart');
-    }
-
     let mtdTotal = Number(localStorage.getItem('tft_cache_total')) || 0;
     let mtdDaysCount = Number(localStorage.getItem('tft_cache_days')) || 0;
-
     let offsets = { sale: 0, payment: 0, receipt: 0 };
     let hasMore = { sale: false, payment: false, receipt: false };
     let activeEditId = null;
@@ -584,15 +712,82 @@
     let currentUserName = localStorage.getItem('tft_user_name') || "";
     let currentUserPic = localStorage.getItem('tft_user_pic') || "";
 
-    function persistLocalCache() {
+    async function persistOfflineState() {
       try {
-        localStorage.setItem('tft_cache_state', JSON.stringify(appData));
+        localStorage.setItem('tft_user_perms', JSON.stringify(userPerms));
         localStorage.setItem('tft_cache_total', String(mtdTotal));
         localStorage.setItem('tft_cache_days', String(mtdDaysCount));
       } catch (e) {}
+
+      await Promise.all([
+        idbPut('kv', { key: 'appData', value: appData }),
+        idbPut('kv', { key: 'chartData', value: chartData }),
+        idbPut('kv', {
+          key: 'meta',
+          value: {
+            apiUrl: API_URL,
+            userEmail: currentUserEmail,
+            userPerms: userPerms,
+            mtdTotal: mtdTotal,
+            mtdDaysCount: mtdDaysCount,
+            lastSyncAt: Date.now()
+          }
+        })
+      ]);
     }
 
-    // --- DYNAMIC ROLE UI CONTROLLER (Matrix Driven) ---
+    async function hydrateFromIndexedDB() {
+      const [appRec, chartRec, metaRec, outboxItems, conflictItems] = await Promise.all([
+        idbGet('kv', 'appData'),
+        idbGet('kv', 'chartData'),
+        idbGet('kv', 'meta'),
+        idbGetAll('outbox'),
+        idbGetAll('conflicts')
+      ]);
+
+      if (appRec && appRec.value) {
+        appData = {
+          sale: Array.isArray(appRec.value.sale) ? appRec.value.sale : [],
+          payment: Array.isArray(appRec.value.payment) ? appRec.value.payment : [],
+          receipt: Array.isArray(appRec.value.receipt) ? appRec.value.receipt : [],
+          uniqueVendors: Array.isArray(appRec.value.uniqueVendors) ? appRec.value.uniqueVendors : [],
+          uniqueFruits: Array.isArray(appRec.value.uniqueFruits) ? appRec.value.uniqueFruits : [],
+          vendorChartData: appRec.value.vendorChartData || {}
+        };
+      } else {
+        // Migrate existing localStorage cache on first upgrade
+        try {
+          const legacy = localStorage.getItem('tft_cache_state');
+          if (legacy) {
+            const parsed = JSON.parse(legacy);
+            if (parsed && typeof parsed === 'object') appData = { ...appData, ...parsed };
+          }
+        } catch (e) {}
+      }
+
+      if (chartRec && chartRec.value) {
+        chartData = chartRec.value;
+      } else {
+        try {
+          const legacyChart = localStorage.getItem('tft_cache_chart');
+          if (legacyChart) chartData = JSON.parse(legacyChart);
+        } catch (e) {}
+      }
+
+      if (metaRec && metaRec.value) {
+        if (metaRec.value.userPerms) userPerms = metaRec.value.userPerms;
+        if (metaRec.value.mtdTotal !== undefined) mtdTotal = Number(metaRec.value.mtdTotal) || 0;
+        if (metaRec.value.mtdDaysCount !== undefined) mtdDaysCount = Number(metaRec.value.mtdDaysCount) || 0;
+      }
+
+      outboxCount = outboxItems.length;
+      currentConflicts = conflictItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      rebuildLookupMaps();
+      renderConflictsBanner();
+      updateSyncPillUI();
+    }
+
+    // --- DYNAMIC ROLE UI CONTROLLER ---
     function applyRoleUI() {
       document.getElementById('fabMenu').style.display = (currentTab === 'receipt' || userPerms.dashboard !== 'Yes') ? 'none' : 'flex';
       document.getElementById('saleInputCard').style.display = userPerms.sale === 'Full' ? 'block' : 'none';
@@ -642,19 +837,34 @@
       }
     });
 
-    window.onload = function() {
+    // --- ONLINE / OFFLINE EVENT LISTENERS ---
+    window.addEventListener('online', () => {
+      updateSyncPillUI();
+      if (currentUserEmail) {
+        if (outboxCount > 0) flushOutbox();
+        else apiCall('get');
+      }
+    });
+    window.addEventListener('offline', () => {
+      updateSyncPillUI();
+    });
+
+    window.onload = async function() {
       initTheme();
+      registerServiceWorker();
+
       const todayInit = new Date().toISOString().split('T')[0];
       document.getElementById('entryDate').value = todayInit;
       document.getElementById('vendorDate').value = todayInit;
       document.getElementById('receiptDate').value = todayInit;
-
       addReceiptVendorBlock();
 
       if (currentUserEmail) {
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('app-content').style.display = 'block';
         updateProfileUI(currentUserName, currentUserPic);
+
+        await hydrateFromIndexedDB();
         applyRoleUI();
 
         if (userPerms.sale !== 'None') currentTab = 'sale';
@@ -668,7 +878,12 @@
           renderActiveTab(true);
         }
 
-        apiCall('get');
+        if (navigator.onLine) {
+          if (outboxCount > 0) await flushOutbox();
+          else apiCall('get');
+        } else {
+          updateSyncPillUI();
+        }
       }
     };
 
@@ -695,7 +910,25 @@
       document.getElementById('userNameDisplay').innerText = name + " 👋";
       document.getElementById('userAvatar').innerHTML = pic ? `<img src="${pic}" alt="Profile" referrerpolicy="no-referrer">` : name.charAt(0).toUpperCase();
     }
-    function logout() { localStorage.clear(); location.reload(); }
+
+    function confirmLogout() {
+      if (outboxCount > 0) {
+        showConfirm(
+          "Unsynced Offline Data",
+          `You have ${outboxCount} offline change(s) not yet synced to Google Sheets. Logging out now will erase them. Continue?`,
+          logout,
+          "Log Out Anyway"
+        );
+      } else {
+        logout();
+      }
+    }
+
+    async function logout() {
+      localStorage.clear();
+      await idbClearAll();
+      location.reload();
+    }
 
     function switchTab(tab) {
       currentTab = tab;
@@ -747,7 +980,7 @@
           await ensureChartJs();
           if (dashboardOpen) setTimeout(() => renderChart(), 30);
         } catch (e) {
-          showAlert("Chart Error", "Could not load chart library. Check your connection.");
+          showAlert("Chart Offline", "Chart library is not cached yet. Open the dashboard once while online to cache it for offline use.");
         }
       } else {
         document.getElementById('dashboard-section').style.display = 'none';
@@ -755,18 +988,257 @@
       }
     }
 
-    // --- API CALL (FIXED loadMore + SCOPED UPDATES + OPTIMISTIC ROLLBACK SUPPORT) ---
-    async function apiCall(action, payload = {}, options = {}) {
+    // --- OUTBOX QUEUE & CONFLICT RESOLUTION ---
+    async function enqueueOfflineMutation(payload, label) {
+      const opId = generateUUID();
+      await idbPut('outbox', {
+        opId: opId,
+        createdAt: Date.now(),
+        label: label || `${payload.action} ${payload.target}`,
+        payload: payload
+      });
+      const all = await idbGetAll('outbox');
+      outboxCount = all.length;
+      await persistOfflineState();
+      updateSyncPillUI();
+      requestBackgroundSync();
+      return opId;
+    }
+
+    async function recordConflict(conflictObj) {
+      await idbPut('conflicts', conflictObj);
+      currentConflicts = (await idbGetAll('conflicts')).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderConflictsBanner();
+    }
+
+    function renderConflictsBanner() {
+      const banner = document.getElementById('conflictBanner');
+      const list = document.getElementById('conflictList');
+      const badge = document.getElementById('conflictCountBadge');
+      if (!banner || !list) return;
+
+      if (!currentConflicts || currentConflicts.length === 0) {
+        banner.style.display = 'none';
+        list.innerHTML = '';
+        return;
+      }
+
+      banner.style.display = 'block';
+      badge.innerText = `${currentConflicts.length} item${currentConflicts.length > 1 ? 's' : ''}`;
+
+      list.innerHTML = currentConflicts.map(c => {
+        const safeOpId = escJsArg(c.opId);
+        if (c.conflictType === 'duplicate_sale_date') {
+          const rec = (c.origOp && c.origOp.payload && c.origOp.payload.record) || {};
+          const localCash = (Number(rec.cashCounted) || 0) - (Number(rec.credit) || 0);
+          const localTotal = localCash + (Number(rec.upi) || 0) + (Number(rec.credit) || 0) + (Number(rec.others) || 0) + (Number(rec.cheque) || 0);
+          const serverTotal = c.existingRow ? (Number(c.existingRow['Total (Calculated)']) || 0) : 0;
+          const serverUser = (c.existingRow && c.existingRow['User Email']) ? String(c.existingRow['User Email']).split('@')[0] : 'another user';
+          return `
+            <div class="conflict-item">
+              <div><strong>Duplicate Sale on ${escHtml(c.date || rec.date || '')}</strong></div>
+              <div style="color: var(--text-muted); margin-top: 2px;">
+                Server has <strong>₹${formatINR(serverTotal)}</strong> (by ${escHtml(serverUser)}). Your offline entry was <strong>₹${formatINR(localTotal)}</strong>.
+              </div>
+              <div class="conflict-actions">
+                <button class="conflict-btn keep" onclick="resolveConflictKeepServer('${safeOpId}')">Keep Server</button>
+                <button class="conflict-btn overwrite" onclick="resolveConflictOverwriteSale('${safeOpId}')">Overwrite with My Entry</button>
+              </div>
+            </div>
+          `;
+        } else {
+          // Permission revoked while offline or other server rejection
+          return `
+            <div class="conflict-item">
+              <div><strong>${c.status === 'permission_denied' ? 'Permission Changed Offline' : 'Sync Rejected'}</strong></div>
+              <div style="color: var(--text-muted); margin-top: 2px;">${escHtml(c.error || 'Could not sync this offline change.')}</div>
+              <div class="conflict-actions">
+                <button class="conflict-btn keep" onclick="dismissConflict('${safeOpId}')">Dismiss</button>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    async function dismissConflict(opId) {
+      await idbDelete('conflicts', opId);
+      currentConflicts = currentConflicts.filter(c => c.opId !== opId);
+      renderConflictsBanner();
+    }
+
+    async function resolveConflictKeepServer(opId) {
+      await dismissConflict(opId);
+      if (navigator.onLine) apiCall('get');
+    }
+
+    async function resolveConflictOverwriteSale(opId) {
+      const c = currentConflicts.find(x => x.opId === opId);
+      if (!c || !c.origOp || !c.origOp.payload) return dismissConflict(opId);
+      const overwritePayload = { ...c.origOp.payload, forceOverwrite: true };
+      await dismissConflict(opId);
+      await submitMutation(overwritePayload, 'Overwrite Sale');
+    }
+
+    function applyServerPayload(result, isLoadMore, resolvedTarget) {
+      if (result.userPerms) {
+        userPerms = result.userPerms;
+        applyRoleUI();
+
+        const currPermKey = tabToTarget(currentTab);
+        if (userPerms[currPermKey] === 'None') {
+          if (userPerms.sale !== 'None') switchTab('sale');
+          else if (userPerms.payment !== 'None') switchTab('vendor');
+          else if (userPerms.receipt !== 'None') switchTab('receipt');
+        }
+      }
+
+      if (isLoadMore) {
+        if (resolvedTarget === 'sale') {
+          appData.sale = [...appData.sale, ...(result.saleRows || [])];
+          offsets.sale += 10;
+          hasMore.sale = !!result.saleHasMore;
+          dirtyTabs.sale = true;
+        } else if (resolvedTarget === 'payment') {
+          appData.payment = [...appData.payment, ...(result.paymentRows || [])];
+          offsets.payment += 10;
+          hasMore.payment = !!result.paymentHasMore;
+          dirtyTabs.vendor = true;
+        } else if (resolvedTarget === 'receipt') {
+          appData.receipt = [...(appData.receipt || []), ...(result.receiptRows || [])];
+          offsets.receipt += 5;
+          hasMore.receipt = !!result.receiptHasMore;
+          dirtyTabs.receipt = true;
+        }
+      } else {
+        if (result.saleRows !== undefined) {
+          appData.sale = result.saleRows;
+          offsets.sale = 0;
+          hasMore.sale = !!result.saleHasMore;
+          dirtyTabs.sale = true;
+        }
+        if (result.paymentRows !== undefined) {
+          appData.payment = result.paymentRows;
+          offsets.payment = 0;
+          hasMore.payment = !!result.paymentHasMore;
+          dirtyTabs.vendor = true;
+        }
+        if (result.receiptRows !== undefined) {
+          appData.receipt = result.receiptRows;
+          offsets.receipt = 0;
+          hasMore.receipt = !!result.receiptHasMore;
+          dirtyTabs.receipt = true;
+        }
+
+        let listsChanged = false;
+        if (result.uniqueVendors) { appData.uniqueVendors = result.uniqueVendors; listsChanged = true; }
+        if (result.uniqueFruits) { appData.uniqueFruits = result.uniqueFruits; listsChanged = true; }
+        if (listsChanged) { rebuildLookupMaps(); renderDatalists(); }
+
+        if (result.vendorChartData !== undefined) { appData.vendorChartData = result.vendorChartData; dirtyTabs.vendor = true; }
+        if (result.chartData !== undefined) { chartData = result.chartData; }
+        if (result.monthTotal !== undefined) { mtdTotal = Number(result.monthTotal) || 0; dirtyTabs.sale = true; }
+        if (result.monthDaysCount !== undefined) { mtdDaysCount = Number(result.monthDaysCount) || 0; dirtyTabs.sale = true; }
+      }
+    }
+
+    async function flushOutbox() {
+      if (isFlushingOutbox || !navigator.onLine || !currentUserEmail) return;
+      const outbox = await idbGetAll('outbox');
+      outboxCount = outbox.length;
+      if (outboxCount === 0) {
+        updateSyncPillUI();
+        return;
+      }
+
+      isFlushingOutbox = true;
+      setSyncing(1, `Syncing (${outboxCount})`);
+      outbox.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'syncBatch',
+            user: currentUserEmail,
+            operations: outbox.map(item => ({ opId: item.opId, ...item.payload }))
+          })
+        });
+        const result = await resp.json();
+
+        if (result.error && !result.results) {
+          if (result.userPerms) {
+            userPerms = result.userPerms;
+            applyRoleUI();
+            await persistOfflineState();
+          }
+          if (result.error.includes('Access Denied')) {
+            showAlert("Access Denied", result.error);
+            setTimeout(logout, 2500);
+          }
+          return;
+        }
+
+        const opMap = new Map(outbox.map(o => [o.opId, o]));
+        for (const r of (result.results || [])) {
+          const orig = opMap.get(r.opId);
+          if (r.status === 'ok' || r.status === 'duplicate_skipped') {
+            await idbDelete('outbox', r.opId);
+          } else if (r.status === 'conflict' || r.status === 'permission_denied') {
+            await idbDelete('outbox', r.opId);
+            if (orig) {
+              await recordConflict({
+                opId: r.opId,
+                createdAt: Date.now(),
+                status: r.status,
+                conflictType: r.conflictType || r.status,
+                date: r.date || null,
+                error: r.error || 'Sync conflict',
+                existingRow: r.existingRow || null,
+                origOp: orig
+              });
+            }
+          }
+        }
+
+        const remaining = await idbGetAll('outbox');
+        outboxCount = remaining.length;
+
+        applyServerPayload(result, false, 'all');
+        await persistOfflineState();
+        renderActiveTab(true);
+        if (dashboardOpen && window.Chart) renderChart();
+      } catch (e) {
+        // Still offline or flaky network: keep outbox intact for next retry
+        requestBackgroundSync();
+      } finally {
+        isFlushingOutbox = false;
+        setSyncing(-1);
+        updateSyncPillUI();
+      }
+    }
+
+    // --- READ API CALL (get / loadMore) ---
+    async function apiCall(action, payload = {}) {
       const resolvedTarget = payload.target || tabToTarget(currentTab);
+      if (!navigator.onLine) {
+        if (action === 'loadMore') showAlert("Offline Mode", "Connect to the internet to load older history from Google Sheets.");
+        updateSyncPillUI();
+        return false;
+      }
+
       const data = { action: action, target: resolvedTarget, user: currentUserEmail, ...payload };
-      const syncLabel = (action === 'get' || action === 'loadMore') ? 'Syncing' : 'Saving';
-      setSyncing(1, syncLabel);
+      setSyncing(1, 'Syncing');
 
       try {
         const response = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
         const result = await response.json();
         if (result.error) {
-          if (options.onRollback) options.onRollback();
+          if (result.userPerms) {
+            userPerms = result.userPerms;
+            applyRoleUI();
+            await persistOfflineState();
+          }
           if (result.error.includes('Access Denied')) {
             showAlert("Access Denied", result.error);
             setTimeout(logout, 2500);
@@ -776,96 +1248,93 @@
           return false;
         }
 
-        if (result.userPerms) {
-          userPerms = result.userPerms;
-          localStorage.setItem('tft_user_perms', JSON.stringify(userPerms));
-          applyRoleUI();
-
-          const currPermKey = tabToTarget(currentTab);
-          if (userPerms[currPermKey] === 'None') {
-            if (userPerms.sale !== 'None') switchTab('sale');
-            else if (userPerms.payment !== 'None') switchTab('vendor');
-            else if (userPerms.receipt !== 'None') switchTab('receipt');
-          }
-        }
-
-        if (action === 'loadMore') {
-          if (resolvedTarget === 'sale') {
-            appData.sale = [...appData.sale, ...(result.saleRows || [])];
-            offsets.sale += 10;
-            hasMore.sale = !!result.saleHasMore;
-            dirtyTabs.sale = true;
-          } else if (resolvedTarget === 'payment') {
-            appData.payment = [...appData.payment, ...(result.paymentRows || [])];
-            offsets.payment += 10;
-            hasMore.payment = !!result.paymentHasMore;
-            dirtyTabs.vendor = true;
-          } else if (resolvedTarget === 'receipt') {
-            appData.receipt = [...(appData.receipt || []), ...(result.receiptRows || [])];
-            offsets.receipt += 5;
-            hasMore.receipt = !!result.receiptHasMore;
-            dirtyTabs.receipt = true;
-          }
-        } else {
-          if (result.saleRows !== undefined) {
-            appData.sale = result.saleRows;
-            offsets.sale = 0;
-            hasMore.sale = !!result.saleHasMore;
-            dirtyTabs.sale = true;
-          }
-          if (result.paymentRows !== undefined) {
-            appData.payment = result.paymentRows;
-            offsets.payment = 0;
-            hasMore.payment = !!result.paymentHasMore;
-            dirtyTabs.vendor = true;
-          }
-          if (result.receiptRows !== undefined) {
-            appData.receipt = result.receiptRows;
-            offsets.receipt = 0;
-            hasMore.receipt = !!result.receiptHasMore;
-            dirtyTabs.receipt = true;
-          }
-
-          let listsChanged = false;
-          if (result.uniqueVendors) {
-            appData.uniqueVendors = result.uniqueVendors;
-            listsChanged = true;
-          }
-          if (result.uniqueFruits) {
-            appData.uniqueFruits = result.uniqueFruits;
-            listsChanged = true;
-          }
-          if (listsChanged) {
-            rebuildLookupMaps();
-            renderDatalists();
-          }
-
-          if (result.vendorChartData !== undefined) {
-            appData.vendorChartData = result.vendorChartData;
-            dirtyTabs.vendor = true;
-          }
-          if (result.chartData !== undefined) {
-            chartData = result.chartData;
-            try { localStorage.setItem('tft_cache_chart', JSON.stringify(chartData)); } catch (e) {}
-          }
-          if (result.monthTotal !== undefined) { mtdTotal = Number(result.monthTotal) || 0; dirtyTabs.sale = true; }
-          if (result.monthDaysCount !== undefined) { mtdDaysCount = Number(result.monthDaysCount) || 0; dirtyTabs.sale = true; }
-        }
-
-        persistLocalCache();
+        applyServerPayload(result, action === 'loadMore', resolvedTarget);
+        await persistOfflineState();
         renderActiveTab();
         if (dashboardOpen && window.Chart) renderChart();
         return true;
       } catch (e) {
-        if (options.onRollback) options.onRollback();
-        showAlert("Network Sync Error", "Please check your connection.");
+        if (action === 'loadMore') showAlert("Offline / Network Error", "Could not reach Google Sheets.");
         return false;
       } finally {
         setSyncing(-1);
       }
     }
 
+    // --- WRITE API CALL WITH AUTOMATIC OFFLINE OUTBOX FALLBACK ---
+    async function submitMutation(payload, label, options = {}) {
+      // Enforce cached permissions offline BEFORE queueing
+      const permKey = payload.target === 'vendor' ? 'payment' : payload.target;
+      if (userPerms[permKey] !== 'Full') {
+        if (options.onRollback) options.onRollback();
+        showAlert("Access Denied", `You do not have edit permissions for ${permKey}.`);
+        return false;
+      }
+
+      // If offline OR there are already queued items (preserve strict FIFO order), queue directly
+      if (!navigator.onLine || outboxCount > 0) {
+        await enqueueOfflineMutation(payload, label);
+        if (navigator.onLine) flushOutbox();
+        return true;
+      }
+
+      const data = { user: currentUserEmail, ...payload };
+      setSyncing(1, 'Saving');
+      try {
+        const response = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
+        const result = await response.json();
+
+        // Handle Same-Date Duplicate Sale conflict even when online (e.g., two devices racing)
+        if (result.conflict) {
+          if (options.onRollback) options.onRollback();
+          await recordConflict({
+            opId: generateUUID(),
+            createdAt: Date.now(),
+            status: 'conflict',
+            conflictType: result.conflictType,
+            date: result.date,
+            error: result.error,
+            existingRow: result.existingRow,
+            origOp: { payload: payload }
+          });
+          return false;
+        }
+
+        if (result.error) {
+          if (options.onRollback) options.onRollback();
+          if (result.userPerms) {
+            userPerms = result.userPerms;
+            applyRoleUI();
+            await persistOfflineState();
+          }
+          if (result.error.includes('Access Denied')) {
+            showAlert("Access Denied", result.error);
+            if (userPerms.roleName === 'None') setTimeout(logout, 2500);
+            return false;
+          }
+          showAlert("Database Error", result.error);
+          return false;
+        }
+
+        applyServerPayload(result, false, payload.target);
+        await persistOfflineState();
+        renderActiveTab();
+        if (dashboardOpen && window.Chart) renderChart();
+        return true;
+      } catch (e) {
+        // Network dropped mid-request: queue safely in IndexedDB outbox!
+        await enqueueOfflineMutation(payload, label);
+        return true;
+      } finally {
+        setSyncing(-1);
+      }
+    }
+
     async function loadMoreData(target, btnEl) {
+      if (!navigator.onLine) {
+        showAlert("Offline Mode", "Connect to the internet to load older records.");
+        return;
+      }
       if (btnEl) { btnEl.disabled = true; btnEl.innerText = 'Loading...'; }
       const step = (target === 'receipt') ? 5 : 10;
       const nextOffset = (offsets[target] || 0) + step;
@@ -895,9 +1364,7 @@
     }
 
     function renderActiveTab(force) {
-      if (force || dirtyTabs[currentTab]) {
-        renderTab(currentTab);
-      }
+      if (force || dirtyTabs[currentTab]) renderTab(currentTab);
     }
 
     function renderTab(tab) {
@@ -920,6 +1387,7 @@
           const userEmailStr = row['User Email'] ? String(row['User Email']).toLowerCase() : '';
           const rowUser = userEmailStr.split('@')[0] || 'Unknown';
           const rowId = escJsArg(row['Row ID']);
+          const pendingHtml = row._pending ? '<span class="pending-tag">Pending Sync</span>' : '';
 
           sHtml += `
             <div class="record-card sale-card">
@@ -934,7 +1402,7 @@
               <div class="amt-box"><span class="amt-lbl">Cheque</span><span class="amt-val">₹${formatINR(row['Cheque'])}</span></div>
               <div class="amt-box"><span class="amt-lbl">Others</span><span class="amt-val">₹${formatINR(row['Others'])}</span></div>
               <div class="amt-box amt-total"><span class="amt-lbl">Total</span><span class="amt-val">₹${formatINR(row['Total (Calculated)'])}</span></div>
-              <div class="record-meta">${displayDate} at ${timeStr} &bull; <span style="color: var(--primary-blue); font-weight: 500;">${escHtml(rowUser)}</span></div>
+              <div class="record-meta">${displayDate} at ${timeStr} &bull; <span style="color: var(--primary-blue); font-weight: 500;">${escHtml(rowUser)}</span>${pendingHtml}</div>
             </div>`;
         }
       }
@@ -966,11 +1434,12 @@
           const shortUser = rowUser.length > 8 ? rowUser.substring(0, 8) + '..' : rowUser;
           const pMode = row['Payment Mode'] === 'Bank Transfer' ? 'Transfer' : (row['Payment Mode'] || '-');
           const rowId = escJsArg(row['Row ID']);
+          const pendingHtml = row._pending ? '<span class="pending-tag">Pending Sync</span>' : '';
 
           pHtml += `
             <div class="record-card vendor-card">
               <div class="record-meta" style="grid-column: 1 / span 3; text-align: left; margin: 0 0 6px 0; opacity: 1;">
-                ${displayDate} at ${timeStr} &bull; <span style="color: var(--primary-blue); font-weight: 500;">${escHtml(shortUser)}</span>
+                ${displayDate} at ${timeStr} &bull; <span style="color: var(--primary-blue); font-weight: 500;">${escHtml(shortUser)}</span>${pendingHtml}
               </div>
               
               <div class="action-col">
@@ -1009,9 +1478,10 @@
           if (!dateStr) return;
 
           if (!groupedReceipts[dateStr]) {
-            groupedReceipts[dateStr] = { dateObj: new Date(row.Date), rawDateStr: row.Date, totalCarriage: 0, vendors: [], vendorMap: {}, fruitTotals: {}, laborRate: 5 };
+            groupedReceipts[dateStr] = { dateObj: new Date(row.Date), rawDateStr: row.Date, totalCarriage: 0, vendors: [], vendorMap: {}, fruitTotals: {}, laborRate: 5, hasPending: false };
             dateOrder.push(dateStr);
           }
+          if (row._pending) groupedReceipts[dateStr].hasPending = true;
 
           if (row['Labor Rate'] !== undefined && row['Labor Rate'] !== "") {
             groupedReceipts[dateStr].laborRate = Number(row['Labor Rate']);
@@ -1032,12 +1502,7 @@
           const fName = row['Fruit Name'] ? String(row['Fruit Name']).trim() : '-';
           const fQty = Number(row['Quantity']) || 0;
 
-          vObj.fruits.push({
-            rowId: row['Row ID'],
-            name: fName,
-            qty: row['Quantity'] || ''
-          });
-
+          vObj.fruits.push({ rowId: row['Row ID'], name: fName, qty: row['Quantity'] || '' });
           if (fName !== '-' && fQty > 0) {
             groupedReceipts[dateStr].fruitTotals[fName] = (groupedReceipts[dateStr].fruitTotals[fName] || 0) + fQty;
           }
@@ -1048,12 +1513,13 @@
         dateOrder.forEach(dateStr => {
           const gDate = groupedReceipts[dateStr];
           const displayDate = gDate.dateObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+          const pendingHtml = gDate.hasPending ? '<span class="pending-tag">Pending Sync</span>' : '';
 
           rHtml += `<div style="border-bottom: 2px solid var(--border-color); padding-bottom: 12px; margin-bottom: 12px;">`;
           rHtml += `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
                       <div>
                         <span style="font-weight:700; font-size:14px; margin-right: 8px;">${displayDate}</span>
-                        <span style="font-weight:700; color:var(--primary-blue); font-size:13px;">Total: ₹${formatINR(gDate.totalCarriage)}</span>
+                        <span style="font-weight:700; color:var(--primary-blue); font-size:13px;">Total: ₹${formatINR(gDate.totalCarriage)}</span>${pendingHtml}
                       </div>
                       ${canEditReceipt ? `
                       <div style="display: flex; gap: 4px;">
@@ -1246,7 +1712,6 @@
       }
       const recContainer = document.getElementById(`fruit-recs-${vIndex}-${fIndex}`);
       if (recContainer) recContainer.style.display = 'none';
-
       const qtyInput = document.getElementById(`qty-input-${vIndex}-${fIndex}`);
       if (qtyInput) qtyInput.focus();
     }
@@ -1290,30 +1755,16 @@
       receiptDraft.push({ vendorName: '', carriage: 0, fruits: [{ name: '', qty: '' }] });
       renderReceiptDraft();
     }
-
-    function removeReceiptVendorBlock(vIndex) {
-      receiptDraft.splice(vIndex, 1);
-      renderReceiptDraft();
-    }
-
-    function addReceiptFruitRow(vIndex) {
-      receiptDraft[vIndex].fruits.push({ name: '', qty: '' });
-      renderReceiptDraft();
-    }
-
-    function removeReceiptFruitRow(vIndex, fIndex) {
-      receiptDraft[vIndex].fruits.splice(fIndex, 1);
-      renderReceiptDraft();
-    }
+    function removeReceiptVendorBlock(vIndex) { receiptDraft.splice(vIndex, 1); renderReceiptDraft(); }
+    function addReceiptFruitRow(vIndex) { receiptDraft[vIndex].fruits.push({ name: '', qty: '' }); renderReceiptDraft(); }
+    function removeReceiptFruitRow(vIndex, fIndex) { receiptDraft[vIndex].fruits.splice(fIndex, 1); renderReceiptDraft(); }
 
     function updateReceiptDraft(type, vIndex, fIndex, element) {
       if (type === 'vendorName') {
         receiptDraft[vIndex].vendorName = element.value;
         let vColor = 'var(--text-main)';
         const trimmed = element.value.trim().toLowerCase();
-        if (trimmed) {
-          vColor = vendorLookupMap.has(trimmed) ? '#10b981' : 'var(--danger-red)';
-        }
+        if (trimmed) vColor = vendorLookupMap.has(trimmed) ? '#10b981' : 'var(--danger-red)';
         element.style.color = vColor;
       } else if (type === 'carriage') {
         receiptDraft[vIndex].carriage = element.value;
@@ -1334,12 +1785,9 @@
 
       receiptDraft.forEach((vendor, vIndex) => {
         totalCarriage += (Number(vendor.carriage) || 0);
-
         let vColor = 'var(--text-main)';
         const trimmedV = vendor.vendorName ? vendor.vendorName.trim().toLowerCase() : '';
-        if (trimmedV) {
-          vColor = vendorLookupMap.has(trimmedV) ? '#10b981' : 'var(--danger-red)';
-        }
+        if (trimmedV) vColor = vendorLookupMap.has(trimmedV) ? '#10b981' : 'var(--danger-red)';
 
         html += `<div class="receipt-vendor-block" style="padding: 8px; margin-bottom: 12px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px;">`;
         html += `
@@ -1389,7 +1837,9 @@
       const date = document.getElementById('receiptDate').value;
       if (!date) return showAlert("Validation Warning", "Please select a date.");
 
-      let records = [];
+      const nowIso = new Date().toISOString();
+      const records = [];
+      const optimisticRows = [];
       let hasError = false;
       let errorMessage = null;
 
@@ -1411,14 +1861,33 @@
           const canonicalFruit = fruitLookupMap.get(fruitClean.toLowerCase());
           if (canonicalFruit) fruitClean = canonicalFruit;
 
+          const rowId = generateUUID();
+          const carriageVal = isFirstFruitForVendor ? (Number(v.carriage) || 0) : 0;
+
           records.push({
+            rowId: rowId,
+            clientTimestamp: nowIso,
             date: date,
             vendorName: correctedVendorName,
             fruitName: fruitClean,
-            quantity: f.qty,
-            carriageAmount: isFirstFruitForVendor ? (Number(v.carriage) || 0) : 0,
+            quantity: Number(f.qty) || 0,
+            carriageAmount: carriageVal,
             laborRate: 5
           });
+
+          optimisticRows.push({
+            'Row ID': rowId,
+            'Timestamp': nowIso,
+            'Date': date,
+            'User Email': currentUserEmail,
+            'Vendor Name': correctedVendorName,
+            'Fruit Name': fruitClean,
+            'Quantity': Number(f.qty) || 0,
+            'Carriage Amount': carriageVal,
+            'Labor Rate': 5,
+            _pending: !navigator.onLine || outboxCount > 0
+          });
+
           isFirstFruitForVendor = false;
         });
       });
@@ -1431,8 +1900,27 @@
       btn.disabled = true;
       btn.innerText = 'Saving...';
 
+      const snapshot = [...appData.receipt];
+      appData.receipt = [...optimisticRows, ...appData.receipt];
+      // Add any new vendors/fruits locally immediately
+      records.forEach(r => {
+        if (r.vendorName && !vendorLookupMap.has(r.vendorName.toLowerCase())) {
+          appData.uniqueVendors.push(r.vendorName);
+        }
+        if (r.fruitName && !fruitLookupMap.has(r.fruitName.toLowerCase())) {
+          appData.uniqueFruits.push(r.fruitName);
+        }
+      });
+      rebuildLookupMaps();
+      renderDatalists();
+      renderReceipt();
+
       try {
-        const ok = await apiCall('addBulk', { target: 'receipt', records: records });
+        const ok = await submitMutation(
+          { action: 'addBulk', target: 'receipt', clientTimestamp: nowIso, records: records },
+          `Add ${records.length} bill item(s)`,
+          { onRollback: () => { appData.receipt = snapshot; renderReceipt(); } }
+        );
         if (ok) {
           receiptDraft = [{ vendorName: '', carriage: 0, fruits: [{ name: '', qty: '' }] }];
           renderReceiptDraft();
@@ -1448,9 +1936,11 @@
         const snapshot = [...appData.receipt];
         appData.receipt = appData.receipt.filter(r => r['Row ID'] !== rowId);
         renderReceipt();
-        apiCall('delete', { target: 'receipt', deleteType: 'row', id: rowId, date: dateStr }, {
-          onRollback: () => { appData.receipt = snapshot; renderReceipt(); }
-        });
+        submitMutation(
+          { action: 'delete', target: 'receipt', deleteType: 'row', id: rowId, date: dateStr },
+          'Delete bill fruit',
+          { onRollback: () => { appData.receipt = snapshot; renderReceipt(); } }
+        );
       });
     }
 
@@ -1460,9 +1950,11 @@
         const vLower = vendorName.toLowerCase();
         appData.receipt = appData.receipt.filter(r => !(toYMD(r.Date) === dateStr && String(r['Vendor Name'] || '').trim().toLowerCase() === vLower));
         renderReceipt();
-        apiCall('delete', { target: 'receipt', deleteType: 'vendor', date: dateStr, vendorName: vendorName }, {
-          onRollback: () => { appData.receipt = snapshot; renderReceipt(); }
-        });
+        submitMutation(
+          { action: 'delete', target: 'receipt', deleteType: 'vendor', date: dateStr, vendorName: vendorName },
+          `Delete ${vendorName} bill`,
+          { onRollback: () => { appData.receipt = snapshot; renderReceipt(); } }
+        );
       });
     }
 
@@ -1471,9 +1963,11 @@
         const snapshot = [...appData.receipt];
         appData.receipt = appData.receipt.filter(r => toYMD(r.Date) !== dateStr);
         renderReceipt();
-        apiCall('delete', { target: 'receipt', deleteType: 'date', date: dateStr }, {
-          onRollback: () => { appData.receipt = snapshot; renderReceipt(); }
-        });
+        submitMutation(
+          { action: 'delete', target: 'receipt', deleteType: 'date', date: dateStr },
+          `Delete bills (${dateStr})`,
+          { onRollback: () => { appData.receipt = snapshot; renderReceipt(); } }
+        );
       });
     }
 
@@ -1482,11 +1976,7 @@
       document.getElementById('editLaborRateInput').value = currentRate;
       document.getElementById('laborEditModalOverlay').style.display = 'flex';
     }
-
-    function closeLaborEditModal() {
-      document.getElementById('laborEditModalOverlay').style.display = 'none';
-      activeReceiptEdit = null;
-    }
+    function closeLaborEditModal() { document.getElementById('laborEditModalOverlay').style.display = 'none'; activeReceiptEdit = null; }
 
     async function submitLaborEdit() {
       if (!activeReceiptEdit || activeReceiptEdit.type !== 'labor') return;
@@ -1494,14 +1984,15 @@
       const dateStr = activeReceiptEdit.date;
       closeLaborEditModal();
 
-      // Optimistic UI update
       const snapshot = appData.receipt.map(r => ({ ...r }));
-      appData.receipt.forEach(r => { if (toYMD(r.Date) === dateStr) r['Labor Rate'] = newRate; });
+      appData.receipt.forEach(r => { if (toYMD(r.Date) === dateStr) { r['Labor Rate'] = newRate; if (!navigator.onLine) r._pending = true; } });
       renderReceipt();
 
-      await apiCall('update', { target: 'receipt', updateType: 'laborRate', date: dateStr, record: { laborRate: newRate } }, {
-        onRollback: () => { appData.receipt = snapshot; renderReceipt(); }
-      });
+      await submitMutation(
+        { action: 'update', target: 'receipt', updateType: 'laborRate', date: dateStr, record: { laborRate: newRate } },
+        `Update labor rate (${dateStr})`,
+        { onRollback: () => { appData.receipt = snapshot; renderReceipt(); } }
+      );
     }
 
     function editReceiptFirstRowPrompt(rowId, dateStr, vendorName, currentCarriage, fruitName, currentQty) {
@@ -1567,7 +2058,6 @@
         const newFruit = document.getElementById('editReceiptFruitName').value.trim();
         const newQty = Number(document.getElementById('editReceiptFruitQty').value) || 0;
 
-        // Optimistic UI update (including sibling vendor rename)
         const oldLower = (editInfo.oldVendor || '').trim().toLowerCase();
         appData.receipt.forEach(r => {
           if (r['Row ID'] === editInfo.id) {
@@ -1575,21 +2065,23 @@
             r['Carriage Amount'] = newCarriage;
             r['Fruit Name'] = newFruit;
             r['Quantity'] = newQty;
+            if (!navigator.onLine) r._pending = true;
           } else if (newVendor && toYMD(r.Date) === editInfo.date && String(r['Vendor Name'] || '').trim().toLowerCase() === oldLower) {
             r['Vendor Name'] = newVendor;
+            if (!navigator.onLine) r._pending = true;
           }
         });
         renderReceipt();
 
-        // Single atomic backend call (no N+1 loop!)
-        await apiCall('update', {
+        await submitMutation({
+          action: 'update',
           target: 'receipt',
           updateType: 'firstRow',
           id: editInfo.id,
           date: editInfo.date,
           oldVendor: editInfo.oldVendor,
           record: { vendorName: newVendor, carriageAmount: newCarriage, fruitName: newFruit, quantity: newQty }
-        }, { onRollback: rollback });
+        }, `Edit bill (${newVendor})`, { onRollback: rollback });
 
       } else if (editInfo.type === 'subsequent_row') {
         const newFruit = document.getElementById('editReceiptFruitName').value.trim();
@@ -1599,31 +2091,37 @@
         if (targetRow) {
           targetRow['Fruit Name'] = newFruit;
           targetRow['Quantity'] = newQty;
+          if (!navigator.onLine) targetRow._pending = true;
           renderReceipt();
         }
 
-        await apiCall('update', {
+        await submitMutation({
+          action: 'update',
           target: 'receipt',
           id: editInfo.id,
           date: editInfo.date,
           record: { fruitName: newFruit, quantity: newQty }
-        }, { onRollback: rollback });
+        }, 'Edit bill fruit', { onRollback: rollback });
 
       } else if (editInfo.type === 'date') {
         const newDate = document.getElementById('editReceiptDateInput').value;
         if (!newDate || newDate === editInfo.date) return;
 
-        // Optimistic UI update
-        appData.receipt.forEach(r => { if (toYMD(r.Date) === editInfo.date) r.Date = newDate; });
+        appData.receipt.forEach(r => {
+          if (toYMD(r.Date) === editInfo.date) {
+            r.Date = newDate;
+            if (!navigator.onLine) r._pending = true;
+          }
+        });
         renderReceipt();
 
-        // Single atomic backend call (replaces N sequential POST calls!)
-        await apiCall('update', {
+        await submitMutation({
+          action: 'update',
           target: 'receipt',
           updateType: 'dateChange',
           oldDate: editInfo.date,
           newDate: newDate
-        }, { onRollback: rollback });
+        }, `Move bill date to ${newDate}`, { onRollback: rollback });
       }
     }
 
@@ -1643,24 +2141,18 @@
       const canonical = vendorLookupMap.get(v.toLowerCase());
       if (canonical) v = canonical;
 
-      stagedVendorPayments.push({ date: d, vendorName: v, paymentMode: m, amount: a });
+      stagedVendorPayments.push({ date: d, vendorName: v, paymentMode: m, amount: Number(a) || 0 });
       document.getElementById('vendorNameInput').value = '';
       document.getElementById('vendorAmount').value = 0;
       renderStagedPayments();
     }
 
-    function removeStagedPayment(index) {
-      stagedVendorPayments.splice(index, 1);
-      renderStagedPayments();
-    }
+    function removeStagedPayment(index) { stagedVendorPayments.splice(index, 1); renderStagedPayments(); }
 
     function renderStagedPayments() {
       const container = document.getElementById('stagedPaymentsContainer');
       const list = document.getElementById('stagedPaymentsList');
-      if (stagedVendorPayments.length === 0) {
-        container.style.display = 'none';
-        return;
-      }
+      if (stagedVendorPayments.length === 0) { container.style.display = 'none'; return; }
       container.style.display = 'block';
       list.innerHTML = stagedVendorPayments.map((p, i) => `
         <div style="display: flex; justify-content: space-between; background: var(--bg-color); padding: 10px 12px; border-radius: 8px; font-size: 13px; align-items: center; border: 1px solid var(--border-color);">
@@ -1678,8 +2170,42 @@
       const btn = document.getElementById('saveBulkVendorBtn');
       btn.disabled = true;
       btn.innerText = 'Saving...';
+
+      const nowIso = new Date().toISOString();
+      const recordsWithIds = stagedVendorPayments.map(p => ({
+        rowId: generateUUID(),
+        clientTimestamp: nowIso,
+        ...p
+      }));
+
+      const snapshot = [...appData.payment];
+      const optimisticRows = recordsWithIds.map(r => ({
+        'Row ID': r.rowId,
+        'Timestamp': nowIso,
+        'Date': r.date,
+        'User Email': currentUserEmail,
+        'Vendor Name': r.vendorName,
+        'Payment Mode': r.paymentMode,
+        'Amount': Number(r.amount) || 0,
+        _pending: !navigator.onLine || outboxCount > 0
+      }));
+
+      appData.payment = [...optimisticRows, ...appData.payment];
+      recordsWithIds.forEach(r => {
+        if (r.vendorName && !vendorLookupMap.has(r.vendorName.toLowerCase())) {
+          appData.uniqueVendors.push(r.vendorName);
+        }
+      });
+      rebuildLookupMaps();
+      renderDatalists();
+      renderPayment();
+
       try {
-        const ok = await apiCall('addBulk', { target: 'payment', records: stagedVendorPayments });
+        const ok = await submitMutation(
+          { action: 'addBulk', target: 'payment', clientTimestamp: nowIso, records: recordsWithIds },
+          `Add ${recordsWithIds.length} payment(s)`,
+          { onRollback: () => { appData.payment = snapshot; renderPayment(); } }
+        );
         if (ok) {
           stagedVendorPayments = [];
           renderStagedPayments();
@@ -1691,7 +2217,7 @@
     }
 
     /* ========================================================
-       SALE & PAYMENT EDIT/DELETE LOGIC (OPTIMISTIC UI)
+       SALE & PAYMENT EDIT/DELETE LOGIC (OFFLINE-FIRST)
        ======================================================== */
     async function saveEntry(target) {
       if (target === 'sale') {
@@ -1700,20 +2226,55 @@
         if (appData.sale.find(r => toYMD(r.Date) === d)) {
           return showAlert("Duplicate Entry", "A record for this date already exists.");
         }
+
+        const credit = Number(document.getElementById('credit').value) || 0;
+        const upi = Number(document.getElementById('upi').value) || 0;
+        const cashCounted = Number(document.getElementById('cashCounted').value) || 0;
+        const cheque = Number(document.getElementById('editCheque').value) || 0;
+        const others = Number(document.getElementById('others').value) || 0;
+        const cashAmount = cashCounted - credit;
+        const total = cashAmount + upi + credit + others + cheque;
+
+        const rowId = generateUUID();
+        const nowIso = new Date().toISOString();
         const btn = document.getElementById('saveBtn');
         btn.disabled = true;
         btn.innerText = '...';
+
+        // Optimistic UI insert
+        const snapshot = [...appData.sale];
+        const prevMtdTotal = mtdTotal;
+        const prevMtdDays = mtdDaysCount;
+
+        appData.sale.unshift({
+          'Row ID': rowId,
+          'Timestamp': nowIso,
+          'Date': d,
+          'User Email': currentUserEmail,
+          'Credit Amount': credit,
+          'UPI Amount': upi,
+          'Cash Counted': cashCounted,
+          'Others': others,
+          'Cheque': cheque,
+          'Cash Amount': cashAmount,
+          'Total (Calculated)': total,
+          _pending: !navigator.onLine || outboxCount > 0
+        });
+        const now = new Date();
+        const dObj = new Date(d);
+        if (dObj.getMonth() === now.getMonth() && dObj.getFullYear() === now.getFullYear()) {
+          mtdTotal += total;
+          mtdDaysCount += 1;
+        }
+        renderSale();
+
         try {
-          const ok = await apiCall('add', {
+          const ok = await submitMutation({
+            action: 'add',
             target: 'sale',
-            record: {
-              date: d,
-              credit: document.getElementById('credit').value,
-              upi: document.getElementById('upi').value,
-              cashCounted: document.getElementById('cashCounted').value,
-              cheque: document.getElementById('editCheque').value,
-              others: document.getElementById('others').value
-            }
+            record: { rowId, clientTimestamp: nowIso, date: d, credit, upi, cashCounted, cheque, others }
+          }, `Add Sale (${d})`, {
+            onRollback: () => { appData.sale = snapshot; mtdTotal = prevMtdTotal; mtdDaysCount = prevMtdDays; renderSale(); }
           });
           if (ok) {
             ['credit', 'upi', 'cashCounted', 'editCheque', 'others'].forEach(id => document.getElementById(id).value = 0);
@@ -1764,7 +2325,6 @@
       const others = Number(document.getElementById('editOthers').value) || 0;
       closeEditModal();
 
-      // Optimistic UI update
       const snapshot = appData.sale.map(r => ({ ...r }));
       const prevMtdTotal = mtdTotal;
       const row = appData.sale.find(r => r['Row ID'] === targetId);
@@ -1779,6 +2339,7 @@
         row['Others'] = others;
         row['Cash Amount'] = cashAmount;
         row['Total (Calculated)'] = newTotal;
+        if (!navigator.onLine) row._pending = true;
 
         const now = new Date();
         const rDate = new Date(row.Date);
@@ -1788,12 +2349,13 @@
         renderSale();
       }
 
-      apiCall('update', {
+      submitMutation({
+        action: 'update',
         target: 'sale',
         id: targetId,
         date: targetDate,
         record: { credit, upi, cashCounted, cheque, others }
-      }, {
+      }, `Edit Sale (${targetDate})`, {
         onRollback: () => { appData.sale = snapshot; mtdTotal = prevMtdTotal; renderSale(); }
       });
     }
@@ -1812,7 +2374,6 @@
       const newAmount = Number(document.getElementById('editVendorAmount').value) || 0;
       closeVendorEditModal();
 
-      // Optimistic UI update
       const snapshot = appData.payment.map(r => ({ ...r }));
       const row = appData.payment.find(r => r['Row ID'] === targetId);
       if (row) {
@@ -1820,15 +2381,17 @@
         row['Vendor Name'] = v;
         row['Payment Mode'] = newMode;
         row['Amount'] = newAmount;
+        if (!navigator.onLine) row._pending = true;
         renderPayment();
       }
 
-      apiCall('update', {
+      submitMutation({
+        action: 'update',
         target: 'payment',
         id: targetId,
         originalDate: origDate,
         record: { date: newDate, vendorName: v, paymentMode: newMode, amount: newAmount }
-      }, {
+      }, `Edit Payment (${v})`, {
         onRollback: () => { appData.payment = snapshot; renderPayment(); }
       });
     }
@@ -1843,14 +2406,16 @@
         appData[listKey] = appData[listKey].filter(r => r['Row ID'] !== id);
         renderTab(targetToTab(target));
 
-        apiCall('delete', { target: target, id: id, date: dateHint }, {
-          onRollback: () => { appData[listKey] = snapshot; renderTab(targetToTab(target)); }
-        });
+        submitMutation(
+          { action: 'delete', target: target, id: id, date: dateHint },
+          `Delete ${target}`,
+          { onRollback: () => { appData[listKey] = snapshot; renderTab(targetToTab(target)); } }
+        );
       });
     }
 
     /* ========================================================
-       CHARTS (LAZY-LOADED)
+       CHARTS (LAZY-LOADED & CACHED BY SERVICE WORKER)
        ======================================================== */
     let myChart = null;
     let vChart = null;
